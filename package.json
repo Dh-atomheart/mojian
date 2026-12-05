@@ -1,0 +1,12 @@
+{
+  "name": "mojian",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dist": "node tools/build-dist.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/",
+    "build": "node tools/build-dist.mjs && cd src-tauri && cargo build --release"
+  }
+}
