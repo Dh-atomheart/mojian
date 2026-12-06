@@ -1,0 +1,32 @@
+MIT License
+
+Copyright (c) 2026 D_H
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+
+NOTE ON THE BUNDLED FONT
+
+This licence covers the source code of Mojian only. The typeface bundled in
+font/匯文明朝體.otf ("Huiwen-mincho", 匯文明朝體) is the work of 特里王 and is
+distributed under the author's own terms, which permit free use for printing,
+display, embedding, redistribution and inclusion in larger software packages,
+but prohibit selling the font file on its own. See THIRD_PARTY_NOTICES.md and
+https://zhuanlan.zhihu.com/p/344103391

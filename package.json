@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "description": "墨笺 · 离线中文诗笺排版：竖排/横排、标点挤压、句读断列、程序化纸纹，一键导出 PNG/JPG",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dh-atomheart/mojian.git"
+  },
+  "homepage": "https://github.com/Dh-atomheart/mojian#readme",
   "scripts": {
     "dist": "node tools/build-dist.mjs",
     "serve": "node tools/serve.mjs",

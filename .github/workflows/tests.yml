@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 排版引擎断言
+        run: |
+          node tests/layout.test.mjs
+          node tests/typeset.test.mjs
+          node tests/batch.test.mjs
