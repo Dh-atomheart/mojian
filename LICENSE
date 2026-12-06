@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-
-NOTE ON THE BUNDLED FONT
-
-This licence covers the source code of Mojian only. The typeface bundled in
-font/匯文明朝體.otf ("Huiwen-mincho", 匯文明朝體) is the work of 特里王 and is
-distributed under the author's own terms, which permit free use for printing,
-display, embedding, redistribution and inclusion in larger software packages,
-but prohibit selling the font file on its own. See THIRD_PARTY_NOTICES.md and
-https://zhuanlan.zhihu.com/p/344103391
