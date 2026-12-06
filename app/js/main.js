@@ -9,7 +9,7 @@ import { loadBuiltin, loadCustom } from './font.js';
 import { createLayout } from './layout.js';
 import { renderTo } from './renderer.js';
 import { saveSingle, copyImage, parseBatch, validateBatch, exportBatch } from './export.js';
-import { pickFolder, revealFile, isTauri } from './platform.js';
+import { pickFolder, revealFile } from './platform.js';
 import { getBackdropImage, normalizeFit, setBackdropImage } from './backdrop.js';
 import { deleteBackdropBlob, loadBackdropBlob, saveBackdropBlob } from './backdrop-store.js';
 import { ganzhiYear, seasonName, timeSignatureTemplates } from './date.js';
@@ -26,6 +26,7 @@ let currentLayout = null;
 let renderTimer = null;
 let saveTimer = null;
 let lastOverflow = false;
+let lastBlockOverflow = false;
 let loading = true;
 
 const QA_SCENES = [
@@ -416,6 +417,7 @@ function updateMeta(layout) {
   const fit = layout.fit;
   let text = `${fit.auto ? '自动字号' : '字号'} ${Math.round(fit.size)}px`;
   if (fit.overflow) text += ' · 内容偏长';
+  if (fit.blockOverflow) text += ' · 文字块超界';
   const blockScale = Number(state.type.blockScale) || 1;
   if (Math.abs(blockScale - 1) > 0.001) text += ` · 整体 ${Math.round(blockScale * 100)}%`;
   $('fitMeta').textContent = text;
@@ -424,7 +426,11 @@ function updateMeta(layout) {
   if (fit.overflow && !lastOverflow) {
     toast('内容超出画布，已缩至最小字号；可减少文字或加大画幅。');
   }
+  if (fit.blockOverflow && !lastBlockOverflow) {
+    toast('文字块已超出画布，可在预览中拖回或缩小。');
+  }
   lastOverflow = fit.overflow;
+  lastBlockOverflow = fit.blockOverflow;
 }
 
 /* ---------------- actions ---------------- */

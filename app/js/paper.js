@@ -1,6 +1,7 @@
 const cache = new Map();
 const tileCache = new Map();
 const MAX_CACHE = 5;
+const MAX_TILE_CACHE = 8;
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -45,6 +46,9 @@ function noiseTile(seed, light) {
     img.data[p + 3] = a;
   }
   ctx.putImageData(img, 0, 0);
+  if (tileCache.size >= MAX_TILE_CACHE) {
+    tileCache.delete(tileCache.keys().next().value);
+  }
   tileCache.set(key, canvas);
   return canvas;
 }

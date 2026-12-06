@@ -13,8 +13,15 @@ export function ganzhiYear(date = new Date()) {
 }
 
 export function seasonName(date = new Date()) {
+  const lunar = lunarDate(date);
+  if (lunar) return lunar.honorific.slice(-1);
+
+  // 农历不可用时退回气象季节：12–2 月为冬，而不是按季度把一月算成春。
   const m = date.getMonth() + 1;
-  return ['春', '夏', '秋', '冬'][Math.min(3, Math.floor((m - 1) / 3))];
+  if (m === 12 || m <= 2) return '冬';
+  if (m <= 5) return '春';
+  if (m <= 8) return '夏';
+  return '秋';
 }
 
 const CN_DIGITS = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'];

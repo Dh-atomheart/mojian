@@ -97,15 +97,22 @@ function drawGlyphs(ctx, state, layout, metrics) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   try { ctx.textRendering = 'optimizeLegibility'; } catch { /* ignore */ }
+  let lastFontSize = 0;
 
   for (const g of layout.glyphs) {
     if (g.kind === 'char') {
-      ctx.font = fontOf(g.size, metrics.family);
+      if (g.size !== lastFontSize) {
+        ctx.font = fontOf(g.size, metrics.family);
+        lastFontSize = g.size;
+      }
       ctx.fillText(g.ch, g.x, g.cellTop + metrics.ascentEm * g.size);
     } else if (g.kind === 'punct' || g.kind === 'rot') {
       const p = metrics.punct[g.ch];
       if (!p) {
-        ctx.font = fontOf(g.size, metrics.family);
+        if (g.size !== lastFontSize) {
+          ctx.font = fontOf(g.size, metrics.family);
+          lastFontSize = g.size;
+        }
         ctx.fillText(g.ch, g.x, g.cellTop + metrics.ascentEm * g.size);
         continue;
       }
@@ -125,7 +132,10 @@ function drawGlyphs(ctx, state, layout, metrics) {
       ctx.fillText(g.text, 0, 0);
       ctx.restore();
     } else if (g.kind === 'run-h') {
-      ctx.font = fontOf(g.size, metrics.family);
+      if (g.size !== lastFontSize) {
+        ctx.font = fontOf(g.size, metrics.family);
+        lastFontSize = g.size;
+      }
       ctx.fillText(g.text, g.x, g.cellTop + metrics.ascentEm * g.size);
     } else if (g.kind === 'tcy') {
       // 縦中横：短串压进一个字格，字号按字格宽度反算

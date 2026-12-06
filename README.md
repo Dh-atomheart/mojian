@@ -1,8 +1,8 @@
-# 墨笺 · 诗笺排版
-
 <p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E9%9D%99%E5%A4%9C%E6%80%9D-%E7%AB%96%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/jingyesi-vertical.jpg" width="420" alt="静夜思 · 竖排样张"></a>
+  <img src="docs/preview/logo.png" width="96" height="96" alt="墨笺 · 圆印 Logo">
 </p>
+
+<h1 align="center">墨笺 · 诗笺排版</h1>
 
 <p align="center">
   <b>输入诗文，一键排成竖排或横排的诗笺图片。</b><br>
@@ -32,25 +32,23 @@
 
 ## 样张
 
-<p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E9%9D%99%E5%A4%9C%E6%80%9D-%E7%AB%96%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/jingyesi-vertical.jpg" height="440" alt="静夜思 · 竖排"></a>
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E8%BF%98%E5%8E%9F%E4%BD%9C%E7%94%A8.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/huanyuanzuoyong-portrait.jpg" height="440" alt="还原作用 · 横排"></a>
-</p>
-
-<p align="center"><sub><b>静夜思</b> · 李白　竖排 3:4 · 素笺　　｜　　<b>还原作用</b> · 穆旦　横排 9:16 · 朱墨双线</sub></p>
+**9:16 · 手机壁纸**
 
 <p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E8%BF%98%E5%8E%9F%E4%BD%9C%E7%94%A8-%E7%9B%B4%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/huanyuanzuoyong-vertical.jpg" height="300" alt="还原作用 · 直排"></a>
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E5%8F%A3%E4%BE%9B-%E7%B9%81%E4%BD%93.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/kougong-traditional.jpg" height="300" alt="口供 · 直排繁体"></a>
+  <a href="samples/江雪-9x16.png"><img src="docs/preview/jiangxue-9x16.jpg" width="270" alt="江雪 · 9:16"></a>
+  <a href="samples/又判爭貓兒狀-9x16.png"><img src="docs/preview/maoer-9x16.jpg" width="270" alt="又判爭貓兒狀 · 9:16"></a>
 </p>
 
-<p align="center"><sub><b>还原作用</b> · 直排 16:9 · 素白　　｜　　<b>口供</b> · 闻一多　直排繁体 16:9 · 旧纸</sub></p>
+<p align="center"><sub><b>江雪</b> · 柳宗元　9:16 · 自定义背景　　｜　　<b>又判爭貓兒狀</b> · 裴諝　9:16 · 自定义背景</sub></p>
+
+**16:9 · 横幅**
 
 <p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E5%8F%A3%E4%BE%9B_%E9%97%BB%E4%B8%80%E5%A4%9A.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/kougong-portrait.jpg" height="420" alt="口供 · 横排"></a>
+  <a href="samples/还原作用-直排.png"><img src="docs/preview/huanyuanzuoyong-16x9.jpg" width="420" alt="还原作用 · 16:9"></a>
+  <a href="samples/口供-繁体.png"><img src="docs/preview/kougong-16x9.jpg" width="420" alt="口供 · 16:9"></a>
 </p>
 
-<p align="center"><sub><b>口供</b> · 闻一多　横排 9:16 · 素白</sub></p>
+<p align="center"><sub><b>还原作用</b> · 直排 16:9　｜　　<b>口供</b> · 闻一多　直排繁体 16:9</sub></p>
 
 > 点击任一样张可看原图（`samples/`）。想自己复现，见下文「验收」。
 
@@ -93,7 +91,7 @@
 
 ## 下载与运行
 
-到 [Releases](https://github.com/Dh-atomheart/mojian/releases/latest) 下载 `mojian-v0.2.1-windows-x64.exe`，双击即可，免安装。
+到 [Releases](https://github.com/Dh-atomheart/mojian/releases/latest) 下载 `mojian-v0.2.2-windows-x64.exe`，双击即可，免安装。
 
 - 需要 Windows 10/11 与系统自带的 WebView2 运行库（新版 Windows 已内置）。
 - 首次启动会在同目录或临时目录释放资源；不写注册表、不联网。
@@ -119,7 +117,7 @@
 
 ### 文本块
 
-「版式 → 整体缩放」把整块诗文（标题、作者、正文、落款）按 50%–150% 缩放，围绕版心中心收放。位置不用滑杆：直接在右侧预览上按住拖动，整块文字会跟着指针走，界格与竖排乌丝栏一起移动，外框与纸面不动；双击预览或点「文字复位」回到居中 100%。缩放与偏移随设置保存，导出按同一变换重绘。
+「版式 → 字号」下面的「整体缩放」把整块诗文（标题、作者、正文、落款）按 50%–150% 缩放，围绕版心中心收放；预览底栏也有「拖动文字」提示。位置不用滑杆：直接在右侧预览上按住拖动，整块文字会跟着指针走，界格与竖排乌丝栏一起移动，外框与纸面不动；双击预览或点「文字复位」回到居中 100%。缩放与偏移随设置保存，导出按同一变换重绘；拖出画布时底栏会显示「文字块超界」。
 
 ### 落款时间
 
@@ -172,7 +170,7 @@ npm run serve
 排版质量靠断言和样张，不靠肉眼。
 
 ```bash
-node tests/layout.test.mjs      # 17 项：列序、标点定位、避头尾、界格、落款、小标题、文本块
+node tests/layout.test.mjs      # 18 项：列序、标点定位、避头尾、界格、落款、小标题、文本块
 node tests/typeset.test.mjs     # 22 项：挤压、句读断列、网格、字号、悬挂、竖排形、縦中横
 node tests/batch.test.mjs       # 6 项：批量解析、文件名、干支与节令
 node tests/date.test.mjs        # 5 项：农历、月令、节气与时间模板
@@ -180,10 +178,10 @@ node tests/solar.test.mjs       # 4 项：节气顺序、黄经、交节时刻�
 node tests/backdrop.test.mjs    # 10 项：背景图适配计算、绘制、蒙版与不透明度
 node tests/backdrop-store.test.mjs  # 2 项：IndexedDB 存取与失败降级
 node tools/screenshot.mjs       # 17 张样张 → build/shots/（需要本机 Chrome / Edge）
-python tools/make-previews.py   # 由 samples/ 重新生成 README 预览图
+python tools/make-previews.py   # 由 samples/ 重新生成 README 预览图与 Logo
 ```
 
-共 66 项断言，另有一张 clreq 覆盖表（[`docs/CLREQ-CONFORMANCE.md`](docs/CLREQ-CONFORMANCE.md)）逐条写明「已符合 / 有意偏离 / 未做」。
+共 67 项断言，另有一张 clreq 覆盖表（[`docs/CLREQ-CONFORMANCE.md`](docs/CLREQ-CONFORMANCE.md)）逐条写明「已符合 / 有意偏离 / 未做」。
 
 ## 目录
 

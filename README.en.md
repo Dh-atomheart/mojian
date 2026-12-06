@@ -1,8 +1,8 @@
-# Mojian · Chinese Poetry Cards
-
 <p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E9%9D%99%E5%A4%9C%E6%80%9D-%E7%AB%96%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/jingyesi-vertical.jpg" width="420" alt="Vertical sample"></a>
+  <img src="docs/preview/logo.png" width="96" height="96" alt="Mojian · round seal logo">
 </p>
+
+<h1 align="center">Mojian · Chinese Poetry Cards</h1>
 
 <p align="center">
   <b>Type a poem, get a printable Chinese stationery card — vertical or horizontal.</b><br>
@@ -32,25 +32,23 @@ The one-line difference from generic "poetry card generators": **vertical text i
 
 ## Gallery
 
-<p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E9%9D%99%E5%A4%9C%E6%80%9D-%E7%AB%96%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/jingyesi-vertical.jpg" height="440" alt="Jing Ye Si, vertical"></a>
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E8%BF%98%E5%8E%9F%E4%BD%9C%E7%94%A8.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/huanyuanzuoyong-portrait.jpg" height="440" alt="Huan Yuan Zuo Yong, horizontal"></a>
-</p>
-
-<p align="center"><sub><b>静夜思</b> (Li Bai) · vertical 3:4 · plain xuan　　|　　<b>还原作用</b> (Mu Dan) · horizontal 9:16 · cinnabar</sub></p>
+**9:16 · phone wallpaper**
 
 <p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E8%BF%98%E5%8E%9F%E4%BD%9C%E7%94%A8-%E7%9B%B4%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/huanyuanzuoyong-vertical.jpg" height="300" alt="vertical, landscape"></a>
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E5%8F%A3%E4%BE%9B-%E7%B9%81%E4%BD%93.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/kougong-traditional.jpg" height="300" alt="traditional Chinese, vertical"></a>
+  <a href="samples/江雪-9x16.png"><img src="docs/preview/jiangxue-9x16.jpg" width="270" alt="Jiang Xue · 9:16"></a>
+  <a href="samples/又判爭貓兒狀-9x16.png"><img src="docs/preview/maoer-9x16.jpg" width="270" alt="You Pan Zheng Mao Er Zhuang · 9:16"></a>
 </p>
 
-<p align="center"><sub>vertical 16:9 · plain white　　|　　traditional Chinese, vertical 16:9 · aged paper</sub></p>
+<p align="center"><sub><b>江雪</b> · Liu Zongyuan　9:16 · custom backdrop　　|　　<b>又判爭貓兒狀</b> · Pei Xu　9:16 · custom backdrop</sub></p>
+
+**16:9 · landscape**
 
 <p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E5%8F%A3%E4%BE%9B_%E9%97%BB%E4%B8%80%E5%A4%9A.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/kougong-portrait.jpg" height="420" alt="horizontal, portrait"></a>
+  <a href="samples/还原作用-直排.png"><img src="docs/preview/huanyuanzuoyong-16x9.jpg" width="420" alt="Huan Yuan Zuo Yong · 16:9"></a>
+  <a href="samples/口供-繁体.png"><img src="docs/preview/kougong-16x9.jpg" width="420" alt="Kou Gong · 16:9"></a>
 </p>
 
-<p align="center"><sub><b>口供</b> (Wen Yiduo) · horizontal 9:16 · plain white</sub></p>
+<p align="center"><sub><b>还原作用</b> · vertical 16:9　　|　　<b>口供</b> · Wen Yiduo　traditional Chinese, vertical 16:9</sub></p>
 
 > Click any sample to open the full-size file in `samples/`.
 
@@ -81,7 +79,7 @@ The hard part of Chinese vertical text is not "stack glyphs downward" — it is 
 
 ## Download
 
-Grab `mojian-v0.2.1-windows-x64.exe` from [Releases](https://github.com/Dh-atomheart/mojian/releases/latest). No installer, no registry writes, no network access. Requires Windows 10/11 with the built-in WebView2 runtime.
+Grab `mojian-v0.2.2-windows-x64.exe` from [Releases](https://github.com/Dh-atomheart/mojian/releases/latest). No installer, no registry writes, no network access. Requires Windows 10/11 with the built-in WebView2 runtime.
 
 ## Build from source
 
@@ -99,7 +97,7 @@ Browser preview during development: `npm run serve` → <http://127.0.0.1:8770>.
 ## Tests
 
 ```bash
-node tests/layout.test.mjs      # 17 assertions
+node tests/layout.test.mjs      # 18 assertions
 node tests/typeset.test.mjs     # 22 assertions
 node tests/batch.test.mjs       # 6 assertions
 node tests/date.test.mjs        # 5 assertions: lunar date, month order, time templates
@@ -107,10 +105,10 @@ node tests/solar.test.mjs       # 4 assertions: solar terms, longitude, current 
 node tests/backdrop.test.mjs    # 10 assertions: backdrop fitting, drawing, wash
 node tests/backdrop-store.test.mjs  # 2 assertions: IndexedDB persistence and fallback
 node tools/screenshot.mjs       # 17 reference renders → build/shots/
-python tools/make-previews.py   # regenerate README previews from samples/
+python tools/make-previews.py   # regenerate README previews and logo from samples/
 ```
 
-66 assertions in total, plus the clreq coverage matrix. CI runs the seven test files on every push.
+67 assertions in total, plus the clreq coverage matrix. CI runs the seven test files on every push.
 
 ## Credits
 

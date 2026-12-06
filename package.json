@@ -1,6 +1,6 @@
 {
   "name": "mojian",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "description": "墨笺 · 离线中文诗笺排版：竖排/横排、标点挤压、句读断列、程序化纸纹，一键导出 PNG/JPG",

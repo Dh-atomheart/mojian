@@ -774,6 +774,24 @@ export function createLayout(state, metrics) {
   const warnings = [];
   if (overflow) warnings.push('内容较长，已缩至最小字号仍超出画布，请减少文字或加大画幅。');
 
+  let blockOverflow = false;
+  if (blockActive && res.glyphs.length) {
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const g of res.glyphs) {
+      const w = g.runWidth || g.size;
+      const h = g.runHeight || g.cellH || g.size;
+      if (g.x < minX) minX = g.x;
+      if (g.cellTop < minY) minY = g.cellTop;
+      if (g.x + w > maxX) maxX = g.x + w;
+      if (g.cellTop + h > maxY) maxY = g.cellTop + h;
+    }
+    blockOverflow = minX < -0.5 || minY < -0.5 || maxX > W + 0.5 || maxY > H + 0.5;
+    if (blockOverflow) warnings.push('文字块超出画布，请拖回或缩小。');
+  }
+
   return {
     width: W,
     height: H,
@@ -796,6 +814,7 @@ export function createLayout(state, metrics) {
       size,
       auto: state.type.autoSize,
       overflow,
+      blockOverflow,
       titleSize: Math.max(11, size * state.type.titleScale) * blockScale,
       columns: vertical ? (res.cols ? res.cols.length : 0) : (res.lines ? res.lines.length : 0),
     },

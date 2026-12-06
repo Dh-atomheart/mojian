@@ -219,7 +219,7 @@ test('文本块：横排缩放与平移同样生效', () => {
   assert.ok(layout.glyphs.every((g) => Number.isFinite(g.x) && Number.isFinite(g.cellTop) && Number.isFinite(g.size)));
 });
 
-test('文本块：整体平移，界格跟随文字', () => {
+test('文本块：平移时界格跟随文字', () => {
   const normal = createLayout(base({ content: poem, frame: { grid: 'columns' } }), metrics);
   const moved = createLayout(
     base({ content: poem, frame: { grid: 'columns' }, type: { blockOffsetX: 0.1, blockOffsetY: -0.05 } }),
@@ -234,4 +234,15 @@ test('文本块：整体平移，界格跟随文字', () => {
 
   assert.ok(normal.gridLines.length > 0 && moved.gridLines.length > 0);
   assert.ok(Math.abs(moved.gridLines[0].x1 - (normal.gridLines[0].x1 + 0.1 * moved.width)) < 1e-6);
+});
+
+test('文本块：超出画布时标记 blockOverflow', () => {
+  const normal = createLayout(base({ content: poem }), metrics);
+  assert.equal(normal.fit.blockOverflow, false);
+
+  const over = createLayout(
+    base({ content: poem, type: { blockScale: 1.5, blockOffsetX: 0.4, blockOffsetY: 0.4 } }),
+    metrics,
+  );
+  assert.equal(over.fit.blockOverflow, true);
 });

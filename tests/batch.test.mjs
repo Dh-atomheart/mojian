@@ -44,7 +44,7 @@ test('文件名清洗与扩展名', () => {
 test('干支与节令', () => {
   assert.equal(ganzhiYear(new Date('2024-06-01T00:00:00')), '甲辰');
   assert.equal(ganzhiYear(new Date('2026-06-01T00:00:00')), '丙午');
-  assert.equal(seasonName(new Date('2026-02-01T00:00:00')), '春');
+  assert.equal(seasonName(new Date('2026-02-01T00:00:00')), '冬');
   assert.equal(seasonName(new Date('2026-06-01T00:00:00')), '夏');
   assert.equal(seasonName(new Date('2026-09-01T00:00:00')), '秋');
   assert.equal(seasonName(new Date('2026-12-01T00:00:00')), '冬');
