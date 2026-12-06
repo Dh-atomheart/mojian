@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dh-atomheart/mojian/releases/latest"><img src="https://img.shields.io/github/v/release/Dh-atomheart/mojian?label=下载&color=1f6feb" alt="release"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/releases/latest"><img src="https://img.shields.io/github/v/release/Dh-atomheart/mojian?label=%E4%B8%8B%E8%BD%BD&color=1f6feb" alt="release"></a>
   <img src="https://img.shields.io/badge/平台-Windows%2010%2F11-4a6fa5" alt="platform">
   <img src="https://img.shields.io/badge/许可-MIT-3d8b57" alt="license">
   <a href="https://github.com/Dh-atomheart/mojian/actions/workflows/tests.yml"><img src="https://github.com/Dh-atomheart/mojian/actions/workflows/tests.yml/badge.svg?branch=main" alt="tests"></a>
