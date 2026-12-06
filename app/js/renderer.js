@@ -123,6 +123,22 @@ function drawGlyphs(ctx, state, layout, metrics) {
       ctx.font = fontOf(g.size, metrics.family);
       ctx.fillText(g.text, 0, 0);
       ctx.restore();
+    } else if (g.kind === 'run-h') {
+      ctx.font = fontOf(g.size, metrics.family);
+      ctx.fillText(g.text, g.x, g.cellTop + metrics.ascentEm * g.size);
+    } else if (g.kind === 'tcy') {
+      // 縦中横：短串压进一个字格，字号按字格宽度反算
+      const cellLen = g.cellH || g.size;
+      const natural = metrics.textWidth(g.text, g.size) || g.size;
+      const scale = Math.min(1, (cellLen * 0.86) / natural);
+      const s2 = g.size * scale;
+      ctx.save();
+      ctx.translate(g.x + g.size * 0.5, g.cellTop + cellLen * 0.5);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = fontOf(s2, metrics.family);
+      ctx.fillText(g.text, 0, 0);
+      ctx.restore();
     }
   }
   ctx.restore();

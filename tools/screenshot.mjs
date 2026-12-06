@@ -16,6 +16,15 @@ const scenes = [
   { name: '06-vertical-signature', query: 'scene=5&raw=1', w: 1200, h: 1600 },
   { name: '07-phone-wallpaper', query: 'scene=6&raw=1', w: 1080, h: 1920 },
   { name: '08-vertical-zhusha', query: 'scene=7&raw=1', w: 1200, h: 1600 },
+  { name: '09-vertical-quotes', query: 'scene=8&raw=1', w: 1200, h: 1600 },
+  { name: '10-horizontal-quotes', query: 'scene=9&raw=1', w: 1600, h: 1000 },
+  { name: '11-vertical-a4', query: 'scene=10&raw=1', w: 2480, h: 3508 },
+  { name: '12-vertical-punct', query: 'scene=11&raw=1', w: 1200, h: 1600 },
+  { name: '13-vertical-western', query: 'scene=12&raw=1', w: 1200, h: 1600 },
+  { name: '14-vertical-prose', query: 'scene=13&raw=1', w: 1920, h: 1080 },
+  { name: '15-vertical-squeeze', query: 'scene=14&raw=1', w: 1200, h: 1600 },
+  { name: '16-vertical-half', query: 'scene=15&raw=1', w: 1200, h: 1600 },
+  { name: '17-vertical-hanging', query: 'scene=16&raw=1', w: 1200, h: 1600 },
 ];
 
 const types = {

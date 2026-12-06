@@ -44,6 +44,81 @@ export async function registerFont(buffer, family) {
   return face;
 }
 
+/**
+ * 读取字体 cmap，判断某个码位是否真的有字形。
+ * 竖排呈现形（﹁﹂︵︶︽︾…）不是每个字体都有，缺字就得退回旋转。
+ */
+function parseCmap(buffer) {
+  try {
+    const view = new DataView(buffer);
+    const numTables = view.getUint16(4);
+    let cmapOff = -1;
+    for (let i = 0; i < numTables; i++) {
+      const o = 12 + i * 16;
+      const tag = String.fromCharCode(
+        view.getUint8(o), view.getUint8(o + 1), view.getUint8(o + 2), view.getUint8(o + 3),
+      );
+      if (tag === 'cmap') {
+        cmapOff = view.getUint32(o + 8);
+        break;
+      }
+    }
+    if (cmapOff < 0) return null;
+
+    const set = new Set();
+    const count = view.getUint16(cmapOff + 2);
+    for (let i = 0; i < count; i++) {
+      const rec = cmapOff + 4 + i * 8;
+      const sub = cmapOff + view.getUint32(rec + 4);
+      if (sub + 4 > view.byteLength) continue;
+      const fmt = view.getUint16(sub);
+
+      if (fmt === 4) {
+        const segX2 = view.getUint16(sub + 6);
+        const segs = segX2 / 2;
+        const endO = sub + 14;
+        const startO = endO + segX2 + 2;
+        const deltaO = startO + segX2;
+        const rangeO = deltaO + segX2;
+        for (let s = 0; s < segs; s++) {
+          const end = view.getUint16(endO + s * 2);
+          const start = view.getUint16(startO + s * 2);
+          const delta = view.getInt16(deltaO + s * 2);
+          const ro = view.getUint16(rangeO + s * 2);
+          if (start === 0xffff) continue;
+          for (let cp = start; cp <= end && cp !== 0x10000; cp++) {
+            let glyph;
+            if (ro === 0) {
+              glyph = (cp + delta) & 0xffff;
+            } else {
+              const at = rangeO + s * 2 + ro + (cp - start) * 2;
+              if (at + 1 >= view.byteLength) break;
+              glyph = view.getUint16(at);
+              if (glyph) glyph = (glyph + delta) & 0xffff;
+            }
+            if (glyph) set.add(cp);
+          }
+        }
+      } else if (fmt === 12) {
+        const groups = view.getUint32(sub + 12);
+        for (let g = 0; g < groups; g++) {
+          const at = sub + 16 + g * 12;
+          if (at + 12 > view.byteLength) break;
+          const start = view.getUint32(at);
+          const end = view.getUint32(at + 4);
+          const glyph0 = view.getUint32(at + 8);
+          for (let cp = start; cp <= end; cp++) {
+            if (glyph0 + (cp - start)) set.add(cp);
+          }
+        }
+      }
+    }
+    return set;
+  } catch {
+    return null;
+  }
+}
+
 function calibrate(family) {
   const canvas = document.createElement('canvas');
   const S = CAL_SIZE;
@@ -91,8 +166,9 @@ function calibrate(family) {
   return punct;
 }
 
-export async function buildFontContext(family, label) {
+export async function buildFontContext(family, label, buffer) {
   await document.fonts.load(`100px "${family}"`);
+  const cmap = buffer ? parseCmap(buffer) : null;
   const measure = document.createElement('canvas').getContext('2d');
   measure.font = `1000px "${family}"`;
   const box = measure.measureText('国');
@@ -134,13 +210,18 @@ export async function buildFontContext(family, label) {
     punct: calibrate(family),
     advance,
     textWidth,
+    hasGlyph(ch) {
+      if (!cmap) return false;
+      const cp = ch.codePointAt(0);
+      return cmap.has(cp);
+    },
   };
 }
 
 export async function loadBuiltin(onProgress) {
   const buffer = await fetchWithProgress('font/Huiwen.otf', onProgress);
   await registerFont(buffer, 'MojianHuiwen');
-  return buildFontContext('MojianHuiwen', '匯文明朝體');
+  return buildFontContext('MojianHuiwen', '匯文明朝體', buffer);
 }
 
 let customSeq = 0;
@@ -148,6 +229,6 @@ let customSeq = 0;
 export async function loadCustom(buffer, name) {
   const family = `MojianCustom${++customSeq}`;
   await registerFont(buffer, family);
-  const context = await buildFontContext(family, name);
+  const context = await buildFontContext(family, name, buffer);
   return context;
 }

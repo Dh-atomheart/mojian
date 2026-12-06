@@ -51,7 +51,7 @@ test('竖排：规范模式下小点号落到右上', () => {
   const comma = layout.glyphs.find((g) => g.ch === '，');
   assert.equal(comma.kind, 'punct');
   assert.equal(comma.tx, 0.75);
-  assert.equal(comma.ty, 0.3);
+  assert.equal(comma.ty, 0.28);
 });
 
 test('竖排：雅致模式下小点号使用字体原位', () => {

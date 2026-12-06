@@ -140,9 +140,29 @@
             <select id="digitOrient">
               <option value="rotate">整段旋转</option>
               <option value="upright">逐字直立</option>
+              <option value="tcy">数字压一格</option>
             </select>
           </div>
 
+          <div class="field two">
+            <label for="columnBreak">断列依据</label>
+            <select id="columnBreak">
+              <option value="clause">按句读断列</option>
+              <option value="line">整行满排</option>
+            </select>
+          </div>
+
+          <div class="field two">
+            <label for="squeeze">标点挤压</label>
+            <select id="squeeze">
+              <option value="adjacent">相邻挤压（推荐）</option>
+              <option value="half">标点半格</option>
+              <option value="off">不挤压</option>
+            </select>
+          </div>
+
+          <label class="check"><input id="hanging" type="checkbox"> 列末、行末标点悬挂</label>
+          <label class="check"><input id="latinSpace" type="checkbox" checked> 中西混排留 1/4 字空</label>
           <label class="check"><input id="quoteNormalize" type="checkbox" checked> 竖排时弯引号转为「」</label>
         </div>
       </section>

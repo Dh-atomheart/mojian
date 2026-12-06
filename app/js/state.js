@@ -27,6 +27,10 @@ export const DEFAULT_STATE = {
     digitOrient: 'rotate',
     autoFit: true,
     align: 'center',
+    squeeze: 'adjacent',
+    hanging: false,
+    columnBreak: 'clause',
+    latinSpace: true,
   },
   paper: {
     preset: 'xuan',

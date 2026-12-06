@@ -89,6 +89,20 @@ const QA_SCENES = [
     },
     frame: { style: 'none', grid: 'columns', gridOpacity: 0.24 },
   },
+  {
+    theme: 'xuan', mode: 'vertical',
+    content: { title: '', author: '', body: '他说：「明月。」', signature: '' },
+  },
+  {
+    theme: 'xuan', mode: 'vertical',
+    content: { title: '', author: '', body: '风……雨！？', signature: '' },
+    type: { squeeze: 'half' },
+  },
+  {
+    theme: 'xuan', mode: 'vertical',
+    content: { title: '悬挂', author: '', body: '春眠不觉晓，处处闻啼鸟。', signature: '' },
+    type: { hanging: true },
+  },
 ];
 
 const params = new URLSearchParams(location.search);
@@ -234,6 +248,10 @@ function syncUI() {
   $('punctAlign').value = state.type.punctAlign;
   $('alignMode').value = state.type.align;
   $('digitOrient').value = state.type.digitOrient;
+  $('columnBreak').value = state.type.columnBreak === 'hard' ? 'line' : (state.type.columnBreak || 'clause');
+  $('squeeze').value = state.type.squeeze || 'adjacent';
+  $('hanging').checked = !!state.type.hanging;
+  $('latinSpace').checked = state.type.latinSpace !== false;
   $('quoteNormalize').checked = state.type.normalizeQuotes;
 
   $('paperPreset').value = state.paper.preset;
@@ -541,6 +559,8 @@ function bindControls() {
     ['punctAlign', 'type.punctAlign'],
     ['alignMode', 'type.align'],
     ['digitOrient', 'type.digitOrient'],
+    ['columnBreak', 'type.columnBreak'],
+    ['squeeze', 'type.squeeze'],
     ['frameStyle', 'frame.style'],
     ['gridStyle', 'frame.grid'],
     ['exportFormat', 'export.format'],
@@ -559,6 +579,16 @@ function bindControls() {
 
   $('quoteNormalize').addEventListener('change', (e) => {
     state.type.normalizeQuotes = e.target.checked;
+    afterChange();
+  });
+
+  $('hanging').addEventListener('change', (e) => {
+    state.type.hanging = e.target.checked;
+    afterChange();
+  });
+
+  $('latinSpace').addEventListener('change', (e) => {
+    state.type.latinSpace = e.target.checked;
     afterChange();
   });
 
