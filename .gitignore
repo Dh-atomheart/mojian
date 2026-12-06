@@ -3,3 +3,6 @@ build/
 src-tauri/target/
 release/*.exe
 *.log
+
+# Windows 保留设备名：MSYS/Git Bash 下有些工具会在工作区留下 CON 设备节点，删不掉，也永远不会被跟踪
+CON
