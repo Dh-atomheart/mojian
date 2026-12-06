@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Type a poem, get a printable Chinese stationery card — vertical or horizontal.</b><br>
-  Offline. Portable. A 16 MB single executable with real vertical typesetting under the hood.
+  Offline. Portable. A 15 MB single executable with real vertical typesetting under the hood.
 </p>
 
 <p align="center">
