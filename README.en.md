@@ -1,7 +1,7 @@
 # Mojian · Chinese Poetry Cards
 
 <p align="center">
-  <a href="samples/静夜思-竖排.png"><img src="docs/preview/jingyesi-vertical.jpg" width="420" alt="Vertical sample"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E9%9D%99%E5%A4%9C%E6%80%9D-%E7%AB%96%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/jingyesi-vertical.jpg" width="420" alt="Vertical sample"></a>
 </p>
 
 <p align="center">
@@ -33,21 +33,21 @@ The one-line difference from generic "poetry card generators": **vertical text i
 ## Gallery
 
 <p align="center">
-  <a href="samples/静夜思-竖排.png"><img src="docs/preview/jingyesi-vertical.jpg" height="440" alt="Jing Ye Si, vertical"></a>
-  <a href="samples/还原作用.png"><img src="docs/preview/huanyuanzuoyong-portrait.jpg" height="440" alt="Huan Yuan Zuo Yong, horizontal"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E9%9D%99%E5%A4%9C%E6%80%9D-%E7%AB%96%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/jingyesi-vertical.jpg" height="440" alt="Jing Ye Si, vertical"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E8%BF%98%E5%8E%9F%E4%BD%9C%E7%94%A8.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/huanyuanzuoyong-portrait.jpg" height="440" alt="Huan Yuan Zuo Yong, horizontal"></a>
 </p>
 
 <p align="center"><sub><b>静夜思</b> (Li Bai) · vertical 3:4 · plain xuan　　|　　<b>还原作用</b> (Mu Dan) · horizontal 9:16 · cinnabar</sub></p>
 
 <p align="center">
-  <a href="samples/还原作用-直排.png"><img src="docs/preview/huanyuanzuoyong-vertical.jpg" height="300" alt="vertical, landscape"></a>
-  <a href="samples/口供-繁体.png"><img src="docs/preview/kougong-traditional.jpg" height="300" alt="traditional Chinese, vertical"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E8%BF%98%E5%8E%9F%E4%BD%9C%E7%94%A8-%E7%9B%B4%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/huanyuanzuoyong-vertical.jpg" height="300" alt="vertical, landscape"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E5%8F%A3%E4%BE%9B-%E7%B9%81%E4%BD%93.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/kougong-traditional.jpg" height="300" alt="traditional Chinese, vertical"></a>
 </p>
 
 <p align="center"><sub>vertical 16:9 · plain white　　|　　traditional Chinese, vertical 16:9 · aged paper</sub></p>
 
 <p align="center">
-  <a href="samples/口供_闻一多.png"><img src="docs/preview/kougong-portrait.jpg" height="420" alt="horizontal, portrait"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E5%8F%A3%E4%BE%9B_%E9%97%BB%E4%B8%80%E5%A4%9A.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/kougong-portrait.jpg" height="420" alt="horizontal, portrait"></a>
 </p>
 
 <p align="center"><sub><b>口供</b> (Wen Yiduo) · horizontal 9:16 · plain white</sub></p>

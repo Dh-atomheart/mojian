@@ -1,7 +1,7 @@
 # 墨笺 · 诗笺排版
 
 <p align="center">
-  <a href="samples/静夜思-竖排.png"><img src="docs/preview/jingyesi-vertical.jpg" width="420" alt="静夜思 · 竖排样张"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E9%9D%99%E5%A4%9C%E6%80%9D-%E7%AB%96%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/jingyesi-vertical.jpg" width="420" alt="静夜思 · 竖排样张"></a>
 </p>
 
 <p align="center">
@@ -33,21 +33,21 @@
 ## 样张
 
 <p align="center">
-  <a href="samples/静夜思-竖排.png"><img src="docs/preview/jingyesi-vertical.jpg" height="440" alt="静夜思 · 竖排"></a>
-  <a href="samples/还原作用.png"><img src="docs/preview/huanyuanzuoyong-portrait.jpg" height="440" alt="还原作用 · 横排"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E9%9D%99%E5%A4%9C%E6%80%9D-%E7%AB%96%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/jingyesi-vertical.jpg" height="440" alt="静夜思 · 竖排"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E8%BF%98%E5%8E%9F%E4%BD%9C%E7%94%A8.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/huanyuanzuoyong-portrait.jpg" height="440" alt="还原作用 · 横排"></a>
 </p>
 
 <p align="center"><sub><b>静夜思</b> · 李白　竖排 3:4 · 素笺　　｜　　<b>还原作用</b> · 穆旦　横排 9:16 · 朱墨双线</sub></p>
 
 <p align="center">
-  <a href="samples/还原作用-直排.png"><img src="docs/preview/huanyuanzuoyong-vertical.jpg" height="300" alt="还原作用 · 直排"></a>
-  <a href="samples/口供-繁体.png"><img src="docs/preview/kougong-traditional.jpg" height="300" alt="口供 · 直排繁体"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E8%BF%98%E5%8E%9F%E4%BD%9C%E7%94%A8-%E7%9B%B4%E6%8E%92.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/huanyuanzuoyong-vertical.jpg" height="300" alt="还原作用 · 直排"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E5%8F%A3%E4%BE%9B-%E7%B9%81%E4%BD%93.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/kougong-traditional.jpg" height="300" alt="口供 · 直排繁体"></a>
 </p>
 
 <p align="center"><sub><b>还原作用</b> · 直排 16:9 · 素白　　｜　　<b>口供</b> · 闻一多　直排繁体 16:9 · 旧纸</sub></p>
 
 <p align="center">
-  <a href="samples/口供_闻一多.png"><img src="docs/preview/kougong-portrait.jpg" height="420" alt="口供 · 横排"></a>
+  <a href="https://github.com/Dh-atomheart/mojian/blob/main/samples/%E5%8F%A3%E4%BE%9B_%E9%97%BB%E4%B8%80%E5%A4%9A.png"><img src="https://raw.githubusercontent.com/Dh-atomheart/mojian/main/docs/preview/kougong-portrait.jpg" height="420" alt="口供 · 横排"></a>
 </p>
 
 <p align="center"><sub><b>口供</b> · 闻一多　横排 9:16 · 素白</sub></p>
