@@ -39,6 +39,8 @@ export const DEFAULT_STATE = {
     stains: 0.2,
     vignette: 0.1,
     seed: 20261105,
+    // 自定义背景图：图片本身存 IndexedDB，这里只留元数据。
+    backdrop: { name: null, fit: 'cover', opacity: 1, wash: 0.18 },
   },
   frame: {
     style: 'single',

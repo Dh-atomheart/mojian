@@ -10,9 +10,13 @@ import { createLayout } from './layout.js';
 import { renderTo } from './renderer.js';
 import { saveSingle, copyImage, parseBatch, validateBatch, exportBatch } from './export.js';
 import { pickFolder, revealFile, isTauri } from './platform.js';
-import { ganzhiYear, seasonName } from './date.js';
+import { getBackdropImage, normalizeFit, setBackdropImage } from './backdrop.js';
+import { deleteBackdropBlob, loadBackdropBlob, saveBackdropBlob } from './backdrop-store.js';
+import { ganzhiYear, seasonName, timeSignatureTemplates } from './date.js';
 
 const $ = (id) => document.getElementById(id);
+const MAX_BACKDROP_BYTES = 64 * 1024 * 1024;
+const IMAGE_FILE_NAME = /\.(png|jpe?g|webp|gif|avif|bmp)$/i;
 
 let state = loadState() || makeInitialState();
 let metrics = null;
@@ -167,6 +171,38 @@ function insertAtCursor(input, text) {
   input.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
+function closeSignatureMenu() {
+  const menu = $('sigMenu');
+  if (menu.hidden) return;
+  menu.hidden = true;
+  $('sigTemplateBtn').setAttribute('aria-expanded', 'false');
+}
+
+function openSignatureMenu() {
+  const menu = $('sigMenu');
+  menu.replaceChildren();
+  for (const tpl of timeSignatureTemplates(new Date())) {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'sig-menu-item';
+    item.setAttribute('role', 'menuitem');
+    const text = document.createElement('span');
+    text.textContent = tpl.text;
+    const note = document.createElement('small');
+    note.textContent = tpl.note;
+    item.append(text, note);
+    item.addEventListener('click', () => {
+      const input = $('signatureInput');
+      insertAtCursor(input, tpl.text);
+      input.focus();
+      closeSignatureMenu();
+    });
+    menu.appendChild(item);
+  }
+  menu.hidden = false;
+  $('sigTemplateBtn').setAttribute('aria-expanded', 'true');
+}
+
 /* ---------------- UI build ---------------- */
 
 function fillSelects() {
@@ -205,6 +241,8 @@ const RANGE_DEFS = [
   { id: 'textureRange', out: 'textureOut', path: 'paper.texture', fmt: (v) => Math.round(v * 100) + '%' },
   { id: 'stainRange', out: 'stainOut', path: 'paper.stains', fmt: (v) => Math.round(v * 100) + '%' },
   { id: 'vignetteRange', out: 'vignetteOut', path: 'paper.vignette', fmt: (v) => Math.round(v * 100) + '%' },
+  { id: 'backdropOpacity', out: 'backdropOpacityOut', path: 'paper.backdrop.opacity', fmt: (v) => Math.round(v * 100) + '%' },
+  { id: 'backdropWash', out: 'backdropWashOut', path: 'paper.backdrop.wash', fmt: (v) => Math.round(v * 100) + '%' },
   { id: 'frameWidth', out: 'frameWidthOut', path: 'frame.width', fmt: (v) => v.toFixed(1) + '×' },
   { id: 'frameInset', out: 'frameInsetOut', path: 'frame.inset', fmt: (v) => (v * 100).toFixed(1) + '%' },
   { id: 'gridOpacity', out: 'gridOpacityOut', path: 'frame.gridOpacity', fmt: (v) => Math.round(v * 100) + '%' },
@@ -257,6 +295,18 @@ function syncUI() {
   $('paperPreset').value = state.paper.preset;
   $('paperColor').value = state.paper.color;
   $('inkColor').value = state.ink.color;
+
+  const backdrop = state.paper.backdrop || {};
+  const backdropName = backdrop.name || '';
+  const backdropImage = getBackdropImage();
+  $('backdropFit').value = normalizeFit(backdrop.fit);
+  $('backdropOptions').hidden = !backdropName;
+  $('backdropName').textContent = backdropName
+    ? (backdropImage
+      ? `${backdropName} · ${backdropImage.naturalWidth} × ${backdropImage.naturalHeight}`
+      : `${backdropName}（未载入）`)
+    : '未选择 · 支持 PNG / JPG / WebP';
+  $('backdropName').classList.toggle('missing', !!backdropName && !backdropImage);
 
   $('frameStyle').value = state.frame.style;
   $('frameFollowInk').checked = !state.frame.color;
@@ -482,6 +532,22 @@ function bindControls() {
     });
   });
 
+  $('sigTemplateBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if ($('sigMenu').hidden) openSignatureMenu();
+    else closeSignatureMenu();
+  });
+
+  $('sigMenu').addEventListener('click', (e) => e.stopPropagation());
+
+  $('signatureInput').addEventListener('input', closeSignatureMenu);
+
+  document.addEventListener('click', (e) => {
+    if ($('sigMenu').hidden) return;
+    if (e.target.closest && e.target.closest('#sigMenu, #sigTemplateBtn')) return;
+    closeSignatureMenu();
+  });
+
   $('themeSelect').addEventListener('change', (e) => {
     if (e.target.value === 'custom') return;
     state = applyTheme(state, e.target.value);
@@ -611,6 +677,55 @@ function bindControls() {
     afterChange();
   });
 
+  $('backdropFile').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (!/^image\//.test(file.type) && !IMAGE_FILE_NAME.test(file.name)) {
+      toast('请选择图片文件。', 'error');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > MAX_BACKDROP_BYTES) {
+      toast('背景图过大，请选择 64 MB 以内的图片。', 'error');
+      e.target.value = '';
+      return;
+    }
+    try {
+      const image = await decodeImageBlob(file);
+      if (!image.naturalWidth || !image.naturalHeight) throw new Error('图片尺寸无效');
+      setBackdropImage(image);
+      state.paper.backdrop.name = file.name;
+      // 先清掉旧图，避免新图存不进去时下次启动恢复出旧图、文件名却对不上。
+      await deleteBackdropBlob();
+      const stored = await saveBackdropBlob(file, file.name, file.type);
+      syncUI();
+      afterChange();
+      if (stored) {
+        toast('已载入背景图：' + file.name);
+      } else {
+        toast('已载入背景图，但未能保存在本机，下次启动需重新选择。', 'error');
+      }
+    } catch (err) {
+      toast('背景图载入失败：' + err.message, 'error');
+    } finally {
+      e.target.value = '';
+    }
+  });
+
+  $('backdropFit').addEventListener('change', (e) => {
+    state.paper.backdrop.fit = normalizeFit(e.target.value);
+    afterChange();
+  });
+
+  $('backdropClearBtn').addEventListener('click', async () => {
+    setBackdropImage(null);
+    state.paper.backdrop.name = null;
+    await deleteBackdropBlob();
+    syncUI();
+    afterChange();
+    toast('已移除背景图');
+  });
+
   $('inkColor').addEventListener('input', (e) => {
     state.ink.color = e.target.value;
     if (!state.frame.color) $('frameColor').value = e.target.value;
@@ -690,8 +805,10 @@ function bindControls() {
     toast('已恢复内置字体');
   });
 
-  $('restoreBtn').addEventListener('click', () => {
-    if (!confirm('恢复默认设置？当前文字与样式会被重置。')) return;
+  $('restoreBtn').addEventListener('click', async () => {
+    if (!confirm('恢复默认设置？当前文字、样式与背景图都会被重置。')) return;
+    setBackdropImage(null);
+    await deleteBackdropBlob();
     state = makeInitialState();
     syncUI();
     afterChange();
@@ -734,6 +851,7 @@ function bindControls() {
       generate();
     }
     if (e.key === 'Escape') {
+      closeSignatureMenu();
       document.querySelectorAll('.modal').forEach((m) => { m.hidden = true; });
     }
   });
@@ -873,6 +991,41 @@ async function forgetFont() {
   }
 }
 
+/* ---------------- backdrop ---------------- */
+
+function decodeImageBlob(blob) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(blob);
+    const image = new Image();
+    image.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(image);
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('图片无法解码'));
+    };
+    image.src = url;
+  });
+}
+
+async function restoreBackdrop() {
+  if (!state.paper.backdrop.name) return;
+  try {
+    const saved = await loadBackdropBlob();
+    if (!saved || !saved.blob) throw new Error('未找到保存的图片');
+    const image = await decodeImageBlob(saved.blob);
+    setBackdropImage(image);
+    if (saved.name) state.paper.backdrop.name = saved.name;
+  } catch {
+    setBackdropImage(null);
+    state.paper.backdrop.name = null;
+    await deleteBackdropBlob();
+    saveSoon();
+    toast('背景图未能恢复，请重新选择。', 'error');
+  }
+}
+
 /* ---------------- boot ---------------- */
 
 async function loadFonts() {
@@ -916,6 +1069,7 @@ async function init() {
   syncUI();
   await loadFonts();
   if (!metrics) return;
+  await restoreBackdrop();
   syncUI();
   drawPreview();
 }

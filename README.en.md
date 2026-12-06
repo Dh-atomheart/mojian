@@ -26,7 +26,7 @@
 
 A small offline desktop tool. Type a title, author, body and signature on the left; the right side renders a paper card instantly. Export PNG or JPG.
 
-The bundled typeface is **Huiwen-mincho (匯文明朝體)**; the paper (xuan paper, aged paper, plain white, bamboo green, night reading) is generated procedurally instead of being a texture pack. Everything renders locally — no network, no account, no uploads.
+The bundled typeface is **Huiwen-mincho (匯文明朝體)**; the paper (xuan paper, aged paper, plain white, bamboo green, night reading) is generated procedurally instead of being a texture pack — or you can import your own photo or scanned paper as a backdrop. Everything renders locally — no network, no account, no uploads.
 
 The one-line difference from generic "poetry card generators": **vertical text is not rotated text.** Mojian ships its own glyph-grid layout engine.
 
@@ -72,14 +72,15 @@ The hard part of Chinese vertical text is not "stack glyphs downward" — it is 
 - Three squeezing modes, optional hanging punctuation, three Latin orientations, CJK–Latin spacing toggle.
 - Automatic maximum type size with a warning when the text still overflows.
 - Six paper presets, adjustable grain / stains / vignette, re-rollable noise seed; single or double frame, corner ornaments, vertical column rules.
+- Import a custom backdrop (PNG / JPG / WebP): cover, contain, stretch or tile fitting, with adjustable image opacity and a paper-colour wash; the image is kept in the local browser database, never in settings and never uploaded.
 - Six themes, eight ink colours, arbitrary colour picking.
 - Canvases: 3:4, 9:16, 1:1, 8:5, A4 at 300 dpi, custom; export re-renders at target pixels instead of upscaling.
-- One-click sexagenary year (干支) and season for the signature; batch export of many poems; local OTF/TTF loading.
+- One-click sexagenary year (干支) and season for the signature, plus five restrained date templates (month order, solar term, lunar date, Gregorian); batch export of many poems; local OTF/TTF loading.
 - `Ctrl + Enter` to generate, `Esc` to close dialogs; settings persist locally.
 
 ## Download
 
-Grab `mojian-v0.1.0-windows-x64.exe` from [Releases](https://github.com/Dh-atomheart/mojian/releases/latest). No installer, no registry writes, no network access. Requires Windows 10/11 with the built-in WebView2 runtime.
+Grab `mojian-v0.2.0-windows-x64.exe` from [Releases](https://github.com/Dh-atomheart/mojian/releases/latest). No installer, no registry writes, no network access. Requires Windows 10/11 with the built-in WebView2 runtime.
 
 ## Build from source
 
@@ -97,14 +98,18 @@ Browser preview during development: `npm run serve` → <http://127.0.0.1:8770>.
 ## Tests
 
 ```bash
-node tests/layout.test.mjs      # 13 assertions
+node tests/layout.test.mjs      # 14 assertions
 node tests/typeset.test.mjs     # 22 assertions
 node tests/batch.test.mjs       # 6 assertions
+node tests/date.test.mjs        # 5 assertions: lunar date, month order, time templates
+node tests/solar.test.mjs       # 4 assertions: solar terms, longitude, current term
+node tests/backdrop.test.mjs    # 10 assertions: backdrop fitting, drawing, wash
+node tests/backdrop-store.test.mjs  # 2 assertions: IndexedDB persistence and fallback
 node tools/screenshot.mjs       # 17 reference renders → build/shots/
 python tools/make-previews.py   # regenerate README previews from samples/
 ```
 
-41 assertions in total, plus the clreq coverage matrix. CI runs the three test files on every push.
+63 assertions in total, plus the clreq coverage matrix. CI runs the seven test files on every push.
 
 ## Credits
 

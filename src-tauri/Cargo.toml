@@ -1,6 +1,6 @@
 [package]
 name = "mojian"
-version = "0.1.0"
+version = "0.2.0"
 description = "墨笺 · 诗文排版成图"
 edition = "2021"
 

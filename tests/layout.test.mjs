@@ -176,3 +176,14 @@ test('落款定位在正文左侧并靠底', () => {
   assert.ok(sig.x < body[body.length - 1].x);
   assert.ok(sig.top > body[0].top);
 });
+
+test('标题字号可小于正文：0.6× 时标题列更窄', () => {
+  const layout = createLayout(base({ content: poem, type: { titleScale: 0.6 } }), metrics);
+  const title = layout.columns.find((c) => c.kind === 'title');
+  const body = layout.columns.find((c) => c.kind === 'body');
+  assert.ok(title && body);
+  assert.ok(title.size < body.size);
+  assert.ok(title.width < body.width);
+  assert.equal(title.size, Math.max(11, layout.fit.size * 0.6));
+  assert.equal(layout.fit.overflow, false);
+});

@@ -18,3 +18,11 @@ jobs:
           node tests/layout.test.mjs
           node tests/typeset.test.mjs
           node tests/batch.test.mjs
+      - name: 落款日期断言
+        run: |
+          node tests/date.test.mjs
+          node tests/solar.test.mjs
+      - name: 背景图断言
+        run: |
+          node tests/backdrop.test.mjs
+          node tests/backdrop-store.test.mjs

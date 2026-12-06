@@ -1,4 +1,5 @@
 import { getPaper } from './paper.js';
+import { drawBackdrop } from './backdrop.js';
 
 function fontOf(size, family) {
   return `${size}px "${family}"`;
@@ -156,6 +157,7 @@ export function renderTo(canvas, state, layout, scale, metrics) {
 
   const paper = getPaper(state, w, h);
   ctx.drawImage(paper, 0, 0);
+  drawBackdrop(ctx, state, w, h);
 
   ctx.save();
   ctx.scale(scale, scale);
