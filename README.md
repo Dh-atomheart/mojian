@@ -72,6 +72,7 @@
 - 横排（居中）/ 传统直排（自上而下、自右向左）；标题在最右列，词牌与题在间隔号处分列。
 - 标点：显示 / 隐藏；竖排「右上（大陆规范）」与「居中（台港雅致）」两地区样式；竖排可选把弯引号转成「」。
 - 挤压三档、列末悬挂开关、西文竖排三档、中西 1/4 字空开关。
+- 整块诗文可 50%–150% 缩放；在预览上直接拖动即可移动整块文字，界格与乌丝栏跟随，双击或「文字复位」归位。
 - 自动取最大合适字号，长文自动缩小并提示。
 
 **纸面**
@@ -92,7 +93,7 @@
 
 ## 下载与运行
 
-到 [Releases](https://github.com/Dh-atomheart/mojian/releases/latest) 下载 `mojian-v0.2.0-windows-x64.exe`，双击即可，免安装。
+到 [Releases](https://github.com/Dh-atomheart/mojian/releases/latest) 下载 `mojian-v0.2.1-windows-x64.exe`，双击即可，免安装。
 
 - 需要 Windows 10/11 与系统自带的 WebView2 运行库（新版 Windows 已内置）。
 - 首次启动会在同目录或临时目录释放资源；不写注册表、不联网。
@@ -115,6 +116,10 @@
 - **标点挤压**：默认「相邻挤压」，只处理连续标点与列末收尾，正文里的单个逗号仍占一格；「标点半格」是刻本式的紧凑排法。
 - 竖排标点位置有「右上」「居中」两种，对应大陆与台港的排法差异；弯引号可自动转成「」。
 - 标点不落列首、开括号不落列尾；挤不下时把前一个字连同标点一起带到下一列（先挤进、后推出）。
+
+### 文本块
+
+「版式 → 整体缩放」把整块诗文（标题、作者、正文、落款）按 50%–150% 缩放，围绕版心中心收放。位置不用滑杆：直接在右侧预览上按住拖动，整块文字会跟着指针走，界格与竖排乌丝栏一起移动，外框与纸面不动；双击预览或点「文字复位」回到居中 100%。缩放与偏移随设置保存，导出按同一变换重绘。
 
 ### 落款时间
 
@@ -167,7 +172,7 @@ npm run serve
 排版质量靠断言和样张，不靠肉眼。
 
 ```bash
-node tests/layout.test.mjs      # 14 项：列序、标点定位、避头尾、界格、落款、小标题
+node tests/layout.test.mjs      # 17 项：列序、标点定位、避头尾、界格、落款、小标题、文本块
 node tests/typeset.test.mjs     # 22 项：挤压、句读断列、网格、字号、悬挂、竖排形、縦中横
 node tests/batch.test.mjs       # 6 项：批量解析、文件名、干支与节令
 node tests/date.test.mjs        # 5 项：农历、月令、节气与时间模板
@@ -178,7 +183,7 @@ node tools/screenshot.mjs       # 17 张样张 → build/shots/（需要本机 C
 python tools/make-previews.py   # 由 samples/ 重新生成 README 预览图
 ```
 
-共 63 项断言，另有一张 clreq 覆盖表（[`docs/CLREQ-CONFORMANCE.md`](docs/CLREQ-CONFORMANCE.md)）逐条写明「已符合 / 有意偏离 / 未做」。
+共 66 项断言，另有一张 clreq 覆盖表（[`docs/CLREQ-CONFORMANCE.md`](docs/CLREQ-CONFORMANCE.md)）逐条写明「已符合 / 有意偏离 / 未做」。
 
 ## 目录
 

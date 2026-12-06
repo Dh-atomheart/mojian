@@ -238,6 +238,7 @@ const RANGE_DEFS = [
   { id: 'colGap', out: 'colGapOut', path: 'type.colGap', fmt: (v) => v.toFixed(2) + ' 字' },
   { id: 'lineGap', out: 'lineGapOut', path: 'type.lineGap', fmt: (v) => v.toFixed(2) + '×' },
   { id: 'tracking', out: 'trackingOut', path: 'type.tracking', fmt: (v) => Math.round(v * 100) + '%' },
+  { id: 'blockScale', out: 'blockScaleOut', path: 'type.blockScale', fmt: (v) => Math.round(v * 100) + '%' },
   { id: 'textureRange', out: 'textureOut', path: 'paper.texture', fmt: (v) => Math.round(v * 100) + '%' },
   { id: 'stainRange', out: 'stainOut', path: 'paper.stains', fmt: (v) => Math.round(v * 100) + '%' },
   { id: 'vignetteRange', out: 'vignetteOut', path: 'paper.vignette', fmt: (v) => Math.round(v * 100) + '%' },
@@ -415,6 +416,8 @@ function updateMeta(layout) {
   const fit = layout.fit;
   let text = `${fit.auto ? '自动字号' : '字号'} ${Math.round(fit.size)}px`;
   if (fit.overflow) text += ' · 内容偏长';
+  const blockScale = Number(state.type.blockScale) || 1;
+  if (Math.abs(blockScale - 1) > 0.001) text += ` · 整体 ${Math.round(blockScale * 100)}%`;
   $('fitMeta').textContent = text;
   $('modeMeta').textContent = layout.mode === 'vertical' ? '直排 · 右起' : '横排 · 居中';
 
@@ -619,6 +622,59 @@ function bindControls() {
   });
 
   bindRanges();
+
+  const preview = $('preview');
+  let textDrag = null;
+
+  function resetTextBlock() {
+    state.type.blockScale = 1;
+    state.type.blockOffsetX = 0;
+    state.type.blockOffsetY = 0;
+    syncUI();
+    afterChange();
+    toast('文字已复位');
+  }
+
+  preview.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!currentLayout) return;
+    const rect = preview.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    textDrag = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      offsetX: Number(state.type.blockOffsetX) || 0,
+      offsetY: Number(state.type.blockOffsetY) || 0,
+      width: rect.width,
+      height: rect.height,
+    };
+    preview.classList.add('dragging');
+    try { preview.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+  });
+
+  preview.addEventListener('pointermove', (e) => {
+    if (!textDrag || e.pointerId !== textDrag.pointerId) return;
+    const dx = (e.clientX - textDrag.startX) / textDrag.width;
+    const dy = (e.clientY - textDrag.startY) / textDrag.height;
+    state.type.blockOffsetX = Math.max(-0.4, Math.min(0.4, textDrag.offsetX + dx));
+    state.type.blockOffsetY = Math.max(-0.4, Math.min(0.4, textDrag.offsetY + dy));
+    afterChange();
+  });
+
+  function endTextDrag(e) {
+    if (!textDrag || (e && e.pointerId !== textDrag.pointerId)) return;
+    const pointerId = textDrag.pointerId;
+    textDrag = null;
+    preview.classList.remove('dragging');
+    try { preview.releasePointerCapture(pointerId); } catch { /* ignore */ }
+    saveState(state);
+  }
+
+  preview.addEventListener('pointerup', endTextDrag);
+  preview.addEventListener('pointercancel', endTextDrag);
+  preview.addEventListener('dblclick', resetTextBlock);
+  $('blockResetBtn').addEventListener('click', resetTextBlock);
 
   const selects = [
     ['punctMode', 'type.punctuation'],

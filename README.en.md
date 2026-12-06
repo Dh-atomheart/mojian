@@ -70,6 +70,7 @@ The hard part of Chinese vertical text is not "stack glyphs downward" — it is 
 - Horizontal or traditional vertical (top-to-bottom, right-to-left) layout; title in the rightmost column; `词牌·题` titles split at the interpunct.
 - Punctuation: show / hide; vertical "upper-right" (mainland) and "centred" (Taiwan/HK) placement; optional curly-quote substitution.
 - Three squeezing modes, optional hanging punctuation, three Latin orientations, CJK–Latin spacing toggle.
+- Scale the whole text block 50–150% and drag it directly on the preview; column rules follow the text while the frame and paper stay fixed.
 - Automatic maximum type size with a warning when the text still overflows.
 - Six paper presets, adjustable grain / stains / vignette, re-rollable noise seed; single or double frame, corner ornaments, vertical column rules.
 - Import a custom backdrop (PNG / JPG / WebP): cover, contain, stretch or tile fitting, with adjustable image opacity and a paper-colour wash; the image is kept in the local browser database, never in settings and never uploaded.
@@ -80,7 +81,7 @@ The hard part of Chinese vertical text is not "stack glyphs downward" — it is 
 
 ## Download
 
-Grab `mojian-v0.2.0-windows-x64.exe` from [Releases](https://github.com/Dh-atomheart/mojian/releases/latest). No installer, no registry writes, no network access. Requires Windows 10/11 with the built-in WebView2 runtime.
+Grab `mojian-v0.2.1-windows-x64.exe` from [Releases](https://github.com/Dh-atomheart/mojian/releases/latest). No installer, no registry writes, no network access. Requires Windows 10/11 with the built-in WebView2 runtime.
 
 ## Build from source
 
@@ -98,7 +99,7 @@ Browser preview during development: `npm run serve` → <http://127.0.0.1:8770>.
 ## Tests
 
 ```bash
-node tests/layout.test.mjs      # 14 assertions
+node tests/layout.test.mjs      # 17 assertions
 node tests/typeset.test.mjs     # 22 assertions
 node tests/batch.test.mjs       # 6 assertions
 node tests/date.test.mjs        # 5 assertions: lunar date, month order, time templates
@@ -109,7 +110,7 @@ node tools/screenshot.mjs       # 17 reference renders → build/shots/
 python tools/make-previews.py   # regenerate README previews from samples/
 ```
 
-63 assertions in total, plus the clreq coverage matrix. CI runs the seven test files on every push.
+66 assertions in total, plus the clreq coverage matrix. CI runs the seven test files on every push.
 
 ## Credits
 

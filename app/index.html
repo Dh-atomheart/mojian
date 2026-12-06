@@ -10,7 +10,7 @@
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="seal">墨</div>
+      <div class="seal" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="brand-text">
         <h1>墨笺</h1>
         <p>诗笺排版 · 一键成图</p>
@@ -111,6 +111,13 @@
           <div class="field slider">
             <div class="label-row"><label for="tracking">字距</label><output id="trackingOut"></output></div>
             <input id="tracking" type="range" min="0" max="0.35" step="0.01" value="0">
+          </div>
+
+          <div class="field slider">
+            <div class="label-row"><label for="blockScale">整体缩放</label><output id="blockScaleOut"></output></div>
+            <input id="blockScale" type="range" min="0.5" max="1.5" step="0.01" value="1">
+            <p class="block-hint">在右侧预览上按住拖动，可整体移动文字；双击预览或点下方按钮归位。</p>
+            <button id="blockResetBtn" class="ghost wide" type="button">文字复位</button>
           </div>
 
           <div class="field two">
@@ -363,7 +370,7 @@
       <p><strong>墨笺</strong> 是一个离线的诗笺排版工具：输入诗文，选择横排或右起直排，挑一套纸色与线框，即可导出精致的图片。</p>
       <p>内置字体为 <strong>匯文明朝體</strong>（Huiwen-mincho），作者特里王。该字体可免费用於印刷、显示、嵌入电子文档与设备，可随软件分发，但不可单独作为字体商品转售。本工具遵循此授权，并在界面与文档中署名。</p>
       <p>快捷键：<kbd>Ctrl</kbd> + <kbd>Enter</kbd> 生成图片；<kbd>Esc</kbd> 关闭弹窗。</p>
-      <p class="muted">版本 0.2.0 · 全部渲染在本机完成。</p>
+      <p class="muted">版本 0.2.1 · 全部渲染在本机完成。</p>
     </div>
   </div>
 </div>

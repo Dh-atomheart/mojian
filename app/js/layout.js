@@ -642,6 +642,70 @@ export function createLayout(state, metrics) {
   const { size, res } = chosen;
   const overflow = res.overflow;
 
+  /* ---------------- 文本块整体缩放 / 平移 ---------------- */
+  // 先在版心内正常排版，再围绕版心中心做一次统一变换：
+  // 字号、列宽、行高、界格一起缩放，整块文字可以像一张纸一样拖动。
+  const blockScale = clamp(Number(state.type.blockScale) || 1, 0.25, 2);
+  const blockOffsetX = clamp(Number(state.type.blockOffsetX) || 0, -0.4, 0.4);
+  const blockOffsetY = clamp(Number(state.type.blockOffsetY) || 0, -0.4, 0.4);
+  const blockActive = Math.abs(blockScale - 1) > 1e-6 || blockOffsetX !== 0 || blockOffsetY !== 0;
+
+  if (blockActive) {
+    const pivotX = content.x + content.w / 2;
+    const pivotY = content.y + content.h / 2;
+    const shiftX = blockOffsetX * W;
+    const shiftY = blockOffsetY * H;
+    const tx = (v) => pivotX + (v - pivotX) * blockScale + shiftX;
+    const ty = (v) => pivotY + (v - pivotY) * blockScale + shiftY;
+
+    for (const g of res.glyphs) {
+      g.x = tx(g.x);
+      g.cellTop = ty(g.cellTop);
+      g.size *= blockScale;
+      if (typeof g.runHeight === 'number') g.runHeight *= blockScale;
+      if (typeof g.runWidth === 'number') g.runWidth *= blockScale;
+      if (typeof g.cellH === 'number') g.cellH *= blockScale;
+    }
+
+    for (const c of res.cols || []) {
+      c.x = tx(c.x);
+      c.top = ty(c.top);
+      c.width *= blockScale;
+      c.height *= blockScale;
+      c.gapAfter *= blockScale;
+      for (const item of c.items || []) {
+        item.top *= blockScale;
+        item.adv *= blockScale;
+        if (typeof item.baseAdv === 'number') item.baseAdv *= blockScale;
+        if (typeof item.size === 'number') item.size *= blockScale;
+      }
+    }
+
+    for (const line of res.lines || []) {
+      line.width *= blockScale;
+      line.lineH *= blockScale;
+      line.size *= blockScale;
+      line.gapAfter *= blockScale;
+      for (const item of line.items || []) {
+        item.top *= blockScale;
+        item.adv *= blockScale;
+        if (typeof item.size === 'number') item.size *= blockScale;
+      }
+    }
+
+    for (const rect of res.bodyRects || []) {
+      rect.x = tx(rect.x);
+      rect.y = ty(rect.y);
+      rect.w *= blockScale;
+      rect.h *= blockScale;
+    }
+
+    if (typeof res.bodyTop === 'number') res.bodyTop = ty(res.bodyTop);
+    if (typeof res.bodyH === 'number') res.bodyH *= blockScale;
+    if (typeof res.totalW === 'number') res.totalW *= blockScale;
+    if (typeof res.totalH === 'number') res.totalH *= blockScale;
+  }
+
   /* ---------------- 线框 / 界格 ---------------- */
   const frameRects = [];
   const frameLine = Math.max(1, short * 0.0015 * state.frame.width);
@@ -722,12 +786,17 @@ export function createLayout(state, metrics) {
     gridRect,
     frameRects,
     bodyRect,
+    block: {
+      scale: blockScale,
+      offsetX: blockOffsetX,
+      offsetY: blockOffsetY,
+    },
     squeeze,
     fit: {
       size,
       auto: state.type.autoSize,
       overflow,
-      titleSize: Math.max(11, size * state.type.titleScale),
+      titleSize: Math.max(11, size * state.type.titleScale) * blockScale,
       columns: vertical ? (res.cols ? res.cols.length : 0) : (res.lines ? res.lines.length : 0),
     },
     warnings,

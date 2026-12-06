@@ -187,3 +187,51 @@ test('标题字号可小于正文：0.6× 时标题列更窄', () => {
   assert.equal(title.size, Math.max(11, layout.fit.size * 0.6));
   assert.equal(layout.fit.overflow, false);
 });
+
+test('文本块：整体缩放围绕版心中心，字号与坐标同步', () => {
+  const normal = createLayout(base({ content: poem }), metrics);
+  const scaled = createLayout(base({ content: poem, type: { blockScale: 1.2 } }), metrics);
+  assert.equal(scaled.glyphs.length, normal.glyphs.length);
+
+  const g0 = normal.glyphs[0];
+  const g1 = scaled.glyphs[0];
+  assert.ok(Math.abs(g1.size - g0.size * 1.2) < 1e-6);
+
+  const cx = scaled.content.x + scaled.content.w / 2;
+  const cy = scaled.content.y + scaled.content.h / 2;
+  assert.ok(Math.abs(g1.x - (cx + (g0.x - cx) * 1.2)) < 1e-6);
+  assert.ok(Math.abs(g1.cellTop - (cy + (g0.cellTop - cy) * 1.2)) < 1e-6);
+  assert.ok(scaled.glyphs.every((g) => Number.isFinite(g.x) && Number.isFinite(g.cellTop) && Number.isFinite(g.size)));
+});
+
+test('文本块：横排缩放与平移同样生效', () => {
+  const layout = createLayout(base({
+    content: poem,
+    mode: 'horizontal',
+    canvas: { preset: 'landscape', width: 1600, height: 1000 },
+    frame: { grid: 'columns' },
+    type: { blockScale: 0.9, blockOffsetX: 0.05, blockOffsetY: -0.03 },
+  }), metrics);
+  assert.ok(layout.glyphs.length > 0);
+  assert.ok(layout.lines.length > 0);
+  assert.ok(layout.gridLines.length > 0);
+  assert.ok(layout.bodyRect && layout.bodyRect.w > 0);
+  assert.ok(layout.glyphs.every((g) => Number.isFinite(g.x) && Number.isFinite(g.cellTop) && Number.isFinite(g.size)));
+});
+
+test('文本块：整体平移，界格跟随文字', () => {
+  const normal = createLayout(base({ content: poem, frame: { grid: 'columns' } }), metrics);
+  const moved = createLayout(
+    base({ content: poem, frame: { grid: 'columns' }, type: { blockOffsetX: 0.1, blockOffsetY: -0.05 } }),
+    metrics,
+  );
+
+  const g0 = normal.glyphs[0];
+  const g1 = moved.glyphs[0];
+  assert.ok(Math.abs(g1.x - (g0.x + 0.1 * moved.width)) < 1e-6);
+  assert.ok(Math.abs(g1.cellTop - (g0.cellTop - 0.05 * moved.height)) < 1e-6);
+  assert.equal(g1.size, g0.size);
+
+  assert.ok(normal.gridLines.length > 0 && moved.gridLines.length > 0);
+  assert.ok(Math.abs(moved.gridLines[0].x1 - (normal.gridLines[0].x1 + 0.1 * moved.width)) < 1e-6);
+});
